@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('materias', function (Blueprint $table) {
             $table->id();
+            $table->string('codigo', 15)->unique(); // Ej: 'PRG101', 'MAT201'
+            $table->string('nombre', 100);
+            $table->unsignedTinyInteger('creditos'); // Unidades de valor/créditos (ej: 3, 4, 5)
+
+            // Relación con la tabla 'carreras'
+            $table->foreignId('carrera_id')
+                  ->constrained('carreras')
+                  ->onDelete('cascade');
+
+            $table->boolean('estado')->default(true);
             $table->timestamps();
         });
     }

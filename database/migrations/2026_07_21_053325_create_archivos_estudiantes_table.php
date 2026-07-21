@@ -13,6 +13,22 @@ return new class extends Migration
     {
         Schema::create('archivos_estudiantes', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('estudiante_id')
+                ->constrained('estudiantes')
+                ->onDelete('cascade');
+
+            $table->decimal('mejor_nota', 2, 1)->nullable();
+
+            $table->boolean('entrego_documento')->default(false);
+            $table->timestamp('fecha_entrega')->nullable();
+
+            $table->string('ruta_ficha_notas')->nullable();
+            $table->string('ruta_formulario_actualizado')->nullable();
+            $table->string('ruta_horas_actividad')->nullable();
+            $table->string('ruta_materias_inscritas')->nullable();
+
+            $table->boolean('estado')->default(true);
             $table->timestamps();
         });
     }

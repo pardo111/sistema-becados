@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('actividades', function (Blueprint $table) {
             $table->id();
+            $table->string('actividad', 30)->index();
+            $table->boolean('estado');
             $table->timestamps();
         });
     }

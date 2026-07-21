@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('pensums', function (Blueprint $table) {
             $table->id();
+
+            // Organización académica
+            $table->unsignedTinyInteger('ciclo'); // Ej: 1, 2, 3... (o semestre/trimestre)
+            $table->year('ano_plan'); // Año de vigencia del plan de estudios (ej: 2024, 2026)
+
+            // Control de correlatividades o prerrequisitos opcional (autorreferencial)
+
+
+            $table->boolean('estado')->default(true);
             $table->timestamps();
         });
     }

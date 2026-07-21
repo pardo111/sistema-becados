@@ -11,8 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('actividades_realizadas', function (Blueprint $table) {
+        Schema::create('actividad_estudiante', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('actividad_id')
+                ->constrained('actividades')
+                ->onDelete('cascade');
+
+            $table->foreignId('estudiante_id')
+                ->constrained('estudiantes')
+                ->onDelete('cascade');
+
+            $table->tinyInteger("horas");
+            $table->date("fecha_realizo");
+            $table->boolean('estado')->default(true);
+
             $table->timestamps();
         });
     }
@@ -22,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('actividades_realizadas');
+        Schema::dropIfExists('actividad_estudiante');
     }
 };
