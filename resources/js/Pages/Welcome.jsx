@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 
 export default function Welcome({ auth, universityName }) {
-    const appUniversityName = universityName || import.meta.env.UNIVERSITY_NAME || 'Universidad';
+    const appUniversityName = universityName || import.meta.env.VITE_UNIVERSITY_NAME || 'Universidad';
 
     return (
         <>
