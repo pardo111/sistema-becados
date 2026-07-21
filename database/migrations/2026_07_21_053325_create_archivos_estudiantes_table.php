@@ -18,7 +18,8 @@ return new class extends Migration
                 ->constrained('estudiantes')
                 ->onDelete('cascade');
 
-            $table->decimal('mejor_nota', 2, 1)->nullable();
+            // 3 dígitos en total y 1 decimal (permite valores de 0.0 a 10.0)
+            $table->decimal('mejor_nota', 3, 1)->nullable();
 
             $table->boolean('entrego_documento')->default(false);
             $table->timestamp('fecha_entrega')->nullable();

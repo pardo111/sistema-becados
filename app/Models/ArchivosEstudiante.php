@@ -6,22 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class ArchivosEstudiante extends Model
+class ArchivoEstudiante extends Model
 {
     use HasFactory;
 
-    /**
-     * La tabla asociada al modelo.
-     *
-     * @var string
-     */
     protected $table = 'archivos_estudiantes';
 
-    /**
-     * Los atributos que se pueden asignar masivamente.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'estudiante_id',
         'mejor_nota',
@@ -34,14 +24,10 @@ class ArchivosEstudiante extends Model
         'estado',
     ];
 
-    /**
-     * Los atributos que deben ser casteeados a tipos nativos.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
+            'estudiante_id' => 'integer',
             'mejor_nota' => 'float',
             'entrego_documento' => 'boolean',
             'fecha_entrega' => 'datetime',
@@ -50,7 +36,7 @@ class ArchivosEstudiante extends Model
     }
 
     /**
-     * Relación: Un registro de archivos pertenece a un estudiante.
+     * Relación: El expediente pertenece a un estudiante.
      */
     public function estudiante(): BelongsTo
     {
