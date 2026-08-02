@@ -1,5 +1,12 @@
 <?php
 
+use App\Http\Controllers\ArchivosEstudianteController;
+use App\Http\Controllers\CarrerasController;
+use App\Http\Controllers\EstudiantesController;
+use App\Http\Controllers\FacultadesController;
+use App\Http\Controllers\MateriasController;
+use App\Http\Controllers\PensumController;
+
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +31,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::resource('pensums', PensumController::class)->except(['show']);
+    Route::resource('carreras', CarrerasController::class)->except(['show']);
+    Route::resource('facultades', FacultadesController::class)->except(['show']);
+    Route::resource('materias', MateriasController::class)->except(['show']);
+
+    Route::resource('becados', EstudiantesController::class)->except(['show']);
+    Route::resource('documentos-ciclo', ArchivosEstudianteController::class)->except(['show']);
+});
+
+require __DIR__ . '/auth.php';

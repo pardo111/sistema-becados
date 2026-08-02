@@ -25,7 +25,7 @@ class Carreras extends Model
      */
     protected $fillable = [
         'nombre',
-        'facultad',
+        'facultad_id',
         'pensum_id',
         'estado',
     ];
@@ -65,5 +65,9 @@ class Carreras extends Model
     public function materias(): HasMany
     {
         return $this->hasMany(Materias::class);
+    }
+    public function facultad(): BelongsTo
+    {
+        return $this->belongsTo(Facultades::class, 'facultad_id');
     }
 }

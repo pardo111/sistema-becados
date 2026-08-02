@@ -24,7 +24,6 @@ class Pensum extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'ciclo',
         'ano_plan',
         'estado',
     ];

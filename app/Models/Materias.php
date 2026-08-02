@@ -24,9 +24,7 @@ class Materias extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'codigo',
         'nombre',
-        'creditos',
         'carrera_id',
         'estado',
     ];
@@ -39,7 +37,6 @@ class Materias extends Model
     protected function casts(): array
     {
         return [
-            'creditos' => 'integer',
             'carrera_id' => 'integer',
             'estado' => 'boolean',
         ];

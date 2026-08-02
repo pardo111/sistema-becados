@@ -64,6 +64,6 @@ class Estudiantes extends Model
      */
     public function archivo(): HasOne
     {
-        return $this->hasOne(ArchivosEstudiante::class);
+        return $this->hasOne(ArchivoEstudiante::class);
     }
 }

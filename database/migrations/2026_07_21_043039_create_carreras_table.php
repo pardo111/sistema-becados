@@ -15,22 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string('nombre', 100)->unique();
 
-            // Columna Enum para la facultad
-            $table->enum('facultad', [
-                'ingenieria',
-                'medicina',
-                'derecho',
-                'ciencias_economicas',
-                'humanidades',
-                'arquitectura'
-            ]);
-
             // Clave foránea hacia la tabla 'pensums'
             $table->foreignId('pensum_id')
-                  ->nullable()
-                  ->constrained('pensums')
-                  ->nullOnDelete();
-
+                ->nullable()
+                ->constrained('pensums')
+                ->nullOnDelete();
+            $table->foreignId('facultad_id')
+                ->nullable()
+                ->constrained('facultades')
+                ->nullOnDelete();
             $table->boolean('estado')->default(true);
             $table->timestamps();
         });
