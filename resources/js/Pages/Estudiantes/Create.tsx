@@ -1,10 +1,11 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 import { toast } from 'sonner';
-import { MdArrowBack } from 'react-icons/md';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import FormWithIllustration from '@/Components/FormWithIlustration';
 import { Carrera } from '@/types/Carreras';
 import EstudianteForm, { EstudianteFormData } from './EstudianteForm';
+import createIllustration from '@/assets/create.svg';
 
 interface Props {
     carreras: Carrera[];
@@ -36,32 +37,21 @@ export default function Create({ carreras }: Props) {
         <AuthenticatedLayout>
             <Head title="Nuevo estudiante" />
 
-            <div className="py-8">
-                <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex items-center gap-3 mb-6">
-                        <Link
-                            href={route('estudiantes.index')}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-                            title="Volver"
-                        >
-                            <MdArrowBack className="h-5 w-5" />
-                        </Link>
-                        <h1 className="text-2xl font-semibold text-gray-800 dark:text-gray-100">
-                            Nuevo estudiante
-                        </h1>
-                    </div>
-
-                    <EstudianteForm
-                        data={data}
-                        setData={setData}
-                        errors={errors}
-                        processing={processing}
-                        carreras={carreras}
-                        onSubmit={submit}
-                        submitLabel="Guardar estudiante"
-                    />
-                </div>
-            </div>
+            <FormWithIllustration
+                title="Nuevo estudiante"
+                imageSrc={createIllustration}
+                imageAlt="Ilustración de registro de estudiante"
+            >
+                <EstudianteForm
+                    data={data}
+                    setData={setData}
+                    errors={errors}
+                    processing={processing}
+                    carreras={carreras}
+                    onSubmit={submit}
+                    submitLabel="Guardar estudiante"
+                />
+            </FormWithIllustration>
         </AuthenticatedLayout>
     );
 }

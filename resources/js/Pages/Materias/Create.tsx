@@ -6,11 +6,7 @@ import FormWithIllustration from '@/Components/FormWithIlustration';
 import MateriaForm from './MateriaForm';
 import type { MateriaFormData } from '@/types/MateriaFormData';
 import createIllustration from '@/assets/create.svg';
-
-interface Carrera {
-    id: number;
-    nombre: string;
-}
+import type { Carrera } from '@/types/Carreras';
 
 interface CreateProps {
     carreras: Carrera[];
