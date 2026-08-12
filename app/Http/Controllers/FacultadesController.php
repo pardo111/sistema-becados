@@ -12,7 +12,7 @@ class FacultadesController extends Controller
     /**
      * Muestra el listado de facultades.
      */
-    public function index(Request $request) 
+    public function index(Request $request)
     {
         $search = $request->input('search');
 
@@ -60,23 +60,24 @@ class FacultadesController extends Controller
     /**
      * Muestra el formulario para editar una facultad.
      */
-    public function edit(Facultades $facultad)
+    public function edit(int $id)
     {
         return Inertia::render('Facultades/Edit', [
-            'facultad' => $facultad,
+            'facultad' => Facultades::findOrFail($id),
         ]);
     }
 
     /**
      * Actualiza la facultad especificada.
      */
-    public function update(Request $request, Facultades $facultad)
+    public function update(Request $request, int $id)
     {
+
         $validated = $request->validate([
-            'facultad' => 'required|string|max:255|unique:facultades,facultad,' . $facultad->id,
-            'estado'   => 'required|boolean',
+            'facultad' => 'required|string|max:255|unique:facultades,facultad,' . $id,
         ]);
 
+        $facultad = Facultades::findOrFail($id);
         $facultad->update($validated);
 
         return redirect()->route('facultades.index')
@@ -86,8 +87,9 @@ class FacultadesController extends Controller
     /**
      * Elimina la facultad de la base de datos.
      */
-    public function destroy(Facultades $facultad)
+    public function destroy(int $id)
     {
+        $facultad = Facultades::findOrFail($id);
         $facultad->delete();
 
         return redirect()->route('facultades.index')

@@ -57,9 +57,7 @@ class PensumController extends Controller
     public function update(Request $request, Pensum $pensum): RedirectResponse
     {
         $validated = $request->validate([
-            'ciclo' => ['required', 'integer', 'min:1', 'max:20'],
             'ano_plan' => ['required', 'integer', 'digits:4', 'min:2000', 'max:2099'],
-            'estado' => ['boolean'],
         ]);
 
         $pensum->update($validated);

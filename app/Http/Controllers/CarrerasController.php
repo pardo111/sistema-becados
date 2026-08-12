@@ -14,27 +14,27 @@ use Illuminate\Http\RedirectResponse;
 class CarrerasController extends Controller
 {
     public function index(Request $request): Response
-{
-    $search = $request->input('search');
+    {
+        $search = $request->input('search');
 
-    $carreras = Carreras::with(['pensum', 'facultad'])
-        ->when($search, function ($query, $search) {
-            $query->where('nombre', 'like', "%{$search}%")
-                  ->orWhereHas('facultad', function ($q) use ($search) {
-                      $q->where('facultad', 'like', "%{$search}%");
-                  });
-        })
-        ->latest()
-        ->paginate(10)
-        ->withQueryString();
+        $carreras = Carreras::with(['pensum', 'facultad'])
+            ->when($search, function ($query, $search) {
+                $query->where('nombre', 'like', "%{$search}%")
+                    ->orWhereHas('facultad', function ($q) use ($search) {
+                        $q->where('facultad', 'like', "%{$search}%");
+                    });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
-    return Inertia::render('Carreras/Index', [
-        'carreras' => $carreras,
-        'filters' => [
-            'search' => $search ?? '',
-        ],
-    ]);
-}
+        return Inertia::render('Carreras/Index', [
+            'carreras' => $carreras,
+            'filters' => [
+                'search' => $search ?? '',
+            ],
+        ]);
+    }
 
     public function create(): Response
     {
@@ -65,14 +65,8 @@ class CarrerasController extends Controller
         return Inertia::render('Carreras/Edit', [
             'carrera' => $carrera,
             'pensums' => Pensum::where('estado', true)->get(['id', 'ciclo', 'ano_plan']),
-            'facultades' => [
-                'ingenieria',
-                'medicina',
-                'derecho',
-                'ciencias_economicas',
-                'humanidades',
-                'arquitectura'
-            ],
+            'facultades' => Facultades::where('estado', true)->get(['id', 'facultad']),
+
         ]);
     }
 
@@ -80,9 +74,8 @@ class CarrerasController extends Controller
     {
         $validated = $request->validate([
             'nombre' => ['required', 'string', 'max:100', Rule::unique('carreras')->ignore($carrera->id)],
-            'facultad' => [
+            'facultad_id' => [
                 'required',
-                Rule::in(['ingenieria', 'medicina', 'derecho', 'ciencias_economicas', 'humanidades', 'arquitectura'])
             ],
             'pensum_id' => ['nullable', 'exists:pensums,id'],
             'estado' => ['boolean'],

@@ -25,6 +25,14 @@ export const validators = {
 };
 
 /**
+ * Bloquea símbolos, emojis y números en tiempo real,
+ * permitiendo solo letras (con acentos/ñ) y espacios.
+ */
+export function onlyLettersInputHandler(value: string): string {
+    return value.replace(/[^A-Za-zÀ-ÿ\s]/g, '');
+}
+
+/**
  * Bloquea la entrada de caracteres no numéricos en tiempo real
  * (para el input de teléfono), permitiendo solo dígitos.
  */

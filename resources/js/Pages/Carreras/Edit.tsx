@@ -7,19 +7,13 @@ import CarreraForm from './CarreraForm';
 import type { Pensum } from '@/types/Pensum';
 import type { CarreraFormData } from '@/types/CarreraFormData';
 import editIllustration from '@/assets/edit.svg';
-
+import type { Carrera } from '@/types/Carreras';
 interface FacultadItem {
     id: number;
     facultad: string;
 }
 
-interface Carrera {
-    id: number;
-    nombre: string;
-    facultad_id: number;
-    pensum_id: number | null;
-    estado: boolean;
-}
+
 
 interface EditProps {
     carrera: Carrera;
@@ -39,7 +33,7 @@ export default function Edit({ carrera, pensums, facultades = [] }: EditProps) {
         e.preventDefault();
         put(route('carreras.update', carrera.id), {
             onSuccess: () => toast.success('Carrera actualizada correctamente.'),
-            onError: () => toast.error('Revisa los campos del formulario.'),
+            onError: (e) => console.log(e),
         });
     };
 
