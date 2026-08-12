@@ -65,11 +65,8 @@ class MateriasController extends Controller
     public function update(Request $request, Materias $materia): RedirectResponse
     {
         $validated = $request->validate([
-            'codigo' => ['required', 'string', 'max:15', Rule::unique('materias')->ignore($materia->id)],
             'nombre' => ['required', 'string', 'max:100'],
-            'creditos' => ['required', 'integer', 'min:1', 'max:10'],
-            'carreras_id' => ['required', 'exists:carreras,id'],
-            'estado' => ['boolean'],
+            'carrera_id' => ['required', 'exists:carreras,id'],
         ]);
 
         $materia->update($validated);
