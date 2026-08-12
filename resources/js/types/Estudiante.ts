@@ -1,7 +1,5 @@
-export interface Carrera {
-    id: number;
-    nombre: string;
-}
+import { ArchivoEstudiante } from './ArchivoEstudiante';
+import { Carrera } from './Carreras';
 
 export type TipoBeca = 'media' | 'gobierno' | 'total' | 'otra institucion';
 
@@ -14,8 +12,10 @@ export interface Estudiante {
     telefono: string | null;
     direccion: string | null;
     fecha_nacimiento: string;
+    foto_perfil: string | null;
     carrera_id: number;
     carrera?: Carrera;
+    archivo?: ArchivoEstudiante | null;
     tipo_beca: TipoBeca;
     ano_inicio_beca: number;
     estado: boolean;

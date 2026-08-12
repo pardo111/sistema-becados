@@ -38,6 +38,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('materias', MateriasController::class)->except(['show']);
 
     Route::resource('estudiantes', EstudiantesController::class);
+    Route::post('estudiantes/{estudiante}/foto', [EstudiantesController::class, 'updateFoto'])
+        ->name('estudiantes.foto');
     Route::resource('documentos-ciclo', ArchivosEstudianteController::class)->except(['show']);
 });
 

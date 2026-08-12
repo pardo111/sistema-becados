@@ -22,6 +22,7 @@ class Estudiantes extends Model
         'direccion',
         'fecha_nacimiento',
         'carrera_id',
+        'foto_perfil',
         'tipo_beca',
         'ano_inicio_beca',
         'estado',
@@ -45,6 +46,6 @@ class Estudiantes extends Model
 
     public function archivo(): HasOne
     {
-        return $this->hasOne(ArchivoEstudiante::class);
+        return $this->hasOne(ArchivoEstudiante::class, 'estudiante_id');
     }
 }
