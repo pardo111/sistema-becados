@@ -1,9 +1,10 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+import { MdAdd } from 'react-icons/md';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { DataTable, ColumnDef } from '@/sections/DataTable';
 import type { PaginatedData } from '@/types/PaginatedData';
 import type { Materia } from '@/types/Materias';
-import { useEffect, useState } from 'react';
 
 interface IndexProps {
     materias: PaginatedData<Materia>;
@@ -13,18 +14,10 @@ interface IndexProps {
 }
 
 export default function Index({ materias, filters }: IndexProps) {
-    const { delete: destroy } = useForm();
-
-    const handleDelete = (id: number) => {
-        if (confirm('¿Eliminar materia?')) {
-            destroy(route('materias.destroy', id));
-        }
-    };
-
-    // 1. Estado sincronizado con el filtro que viene del backend
+    // Estado sincronizado con el filtro que viene del backend
     const [search, setSearch] = useState(filters?.search || '');
 
-    // 2. Debounce: Espera 300ms después de que terminas de escribir antes de pedir datos a Laravel
+    // Debounce: espera 300ms después de que terminas de escribir antes de pedir datos a Laravel
     useEffect(() => {
         if (search === (filters?.search || '')) return;
 
@@ -39,7 +32,9 @@ export default function Index({ materias, filters }: IndexProps) {
         return () => clearTimeout(timer);
     }, [search]);
 
-    // Columnas de la tabla
+    // Columnas de datos propios de Materia. Ya NO se define aquí
+    // la columna "Acciones" — DataTable la agrega automáticamente
+    // (Editar y Eliminar siempre visibles).
     const columns: ColumnDef<Materia>[] = [
         {
             header: 'Nombre de Materia',
@@ -72,27 +67,6 @@ export default function Index({ materias, filters }: IndexProps) {
                 </span>
             ),
         },
-        {
-            header: 'Acciones',
-            align: 'right',
-            render: (materia) => (
-                <div className="space-x-3">
-                    <Link
-                        href={route('materias.edit', materia.id)}
-                        className="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium"
-                    >
-                        Editar
-                    </Link>
-                    <button
-                        type="button"
-                        onClick={() => handleDelete(materia.id)}
-                        className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300 font-medium"
-                    >
-                        Eliminar
-                    </button>
-                </div>
-            ),
-        },
     ];
 
     return (
@@ -107,20 +81,23 @@ export default function Index({ materias, filters }: IndexProps) {
                     </h1>
                     <Link
                         href={route('materias.create')}
-                        className="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+                        className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
                     >
-                        + Nueva Materia
+                        <MdAdd className="h-5 w-5" />
+                        Nueva Materia
                     </Link>
                 </div>
 
-                {/* Componente DataTable con Paginación y Búsqueda Vinculadas */}
-                <DataTable
+                {/* Componente DataTable con Paginación, Búsqueda y Acciones integradas */}
+                <DataTable<Materia>
                     data={materias?.data || []}
                     columns={columns}
                     searchPlaceholder="Buscar materia, carrera o estado..."
                     searchValue={search}
                     onSearchChange={setSearch}
                     paginationLinks={materias?.links}
+                    resource="materias"
+                    getRowLabel={(row) => row.nombre}
                 />
             </div>
         </AuthenticatedLayout>

@@ -1,8 +1,9 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
+import { MdAdd } from 'react-icons/md';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { DataTable, ColumnDef } from '@/sections/DataTable';
 import type { PaginatedData } from '@/types/PaginatedData';
-import { useEffect, useState } from 'react';
 import type { Pensum } from '@/types/Pensum';
 
 interface IndexProps {
@@ -11,9 +12,6 @@ interface IndexProps {
 }
 
 export default function Index({ pensums, filters }: IndexProps) {
-
-    console.log(pensums);
-    const { delete: destroy } = useForm();
     const [search, setSearch] = useState(filters?.search || '');
 
     useEffect(() => {
@@ -30,6 +28,9 @@ export default function Index({ pensums, filters }: IndexProps) {
         return () => clearTimeout(timer);
     }, [search]);
 
+    // Columnas de datos propios de Pensum. Ya NO se define aquí
+    // la columna "Acciones" — DataTable la agrega automáticamente
+    // (Editar y Eliminar siempre visibles).
     const columns: ColumnDef<Pensum>[] = [
         {
             header: 'Pensum / Plan',
@@ -39,21 +40,6 @@ export default function Index({ pensums, filters }: IndexProps) {
                 </span>
             ),
         },
-       
-        {
-            header: 'Acciones',
-            align: 'right',
-            render: (p) => (
-                <div className="space-x-3">
-                    <Link href={route('pensums.edit', p.id)} className="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 font-medium">
-                        Editar
-                    </Link>
-                    <button onClick={() => confirm('¿Eliminar?') && destroy(route('pensums.destroy', p.id))} className="text-red-600 hover:text-red-900 dark:text-red-400 font-medium">
-                        Eliminar
-                    </button>
-                </div>
-            ),
-        },
     ];
 
     return (
@@ -61,19 +47,27 @@ export default function Index({ pensums, filters }: IndexProps) {
             <Head title="Pensums" />
             <div className="max-w-7xl mx-auto p-6 space-y-6">
                 <div className="flex justify-between items-center">
-                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Pensums</h1>
-                    <Link href={route('pensums.create')} className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition">
-                        + Nuevo Pensum
+                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
+                        Pensums
+                    </h1>
+                    <Link
+                        href={route('pensums.create')}
+                        className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition"
+                    >
+                        <MdAdd className="h-5 w-5" />
+                        Nuevo Pensum
                     </Link>
                 </div>
 
-                <DataTable
+                <DataTable<Pensum>
                     data={pensums?.data || []}
                     columns={columns}
                     searchPlaceholder="Buscar pensum..."
                     searchValue={search}
                     onSearchChange={setSearch}
                     paginationLinks={pensums?.links}
+                    resource="pensums"
+                    getRowLabel={(p) => String(p.ano_plan || `Pensum ${p.id}`)}
                 />
             </div>
         </AuthenticatedLayout>

@@ -37,7 +37,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('facultades', FacultadesController::class)->except(['show']);
     Route::resource('materias', MateriasController::class)->except(['show']);
 
-    Route::resource('becados', EstudiantesController::class)->except(['show']);
+    Route::resource('estudiantes', EstudiantesController::class);
     Route::resource('documentos-ciclo', ArchivosEstudianteController::class)->except(['show']);
 });
 

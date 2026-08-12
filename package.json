@@ -26,8 +26,8 @@
         "vite": "^7.0.0"
     },
     "dependencies": {
+        "react-icons": "^5.7.0",
+        "sonner": "^2.0.7",
         "zustand": "^5.0.14"
     }
-
-
 }

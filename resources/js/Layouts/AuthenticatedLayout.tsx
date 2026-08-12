@@ -53,7 +53,7 @@ export default function AuthenticatedLayout({ header, children }: AuthenticatedL
 
     // Verificar si alguna ruta de Becados está activa
     const isBecadosActive =
-        route().current('becados.*') ||
+        route().current('estudiantes.*') ||
         route().current('documentos-ciclo.*');
 
     return (
@@ -149,7 +149,7 @@ export default function AuthenticatedLayout({ header, children }: AuthenticatedL
                                         </Dropdown.Trigger>
 
                                         <Dropdown.Content align="left" width="56">
-                                            <Dropdown.Link href={route('becados.index')}>
+                                            <Dropdown.Link href={route('estudiantes.index')}>
                                                 Información General
                                             </Dropdown.Link>
                                             <Dropdown.Link href={route('documentos-ciclo.index')}>
