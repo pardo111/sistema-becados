@@ -1,16 +1,14 @@
-export default function InputLabel({
-    value,
-    className = '',
-    children,
-    ...props
-}) {
+import { LabelHTMLAttributes } from 'react';
+
+interface InputLabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
+    value?: string;
+}
+
+export default function InputLabel({ value, className = '', children, ...props }: InputLabelProps) {
     return (
         <label
             {...props}
-            className={
-                `block text-sm font-medium text-gray-700 dark:text-gray-300 ` +
-                className
-            }
+            className={`block text-sm font-medium text-gray-700 dark:text-gray-300 ${className}`}
         >
             {value ? value : children}
         </label>

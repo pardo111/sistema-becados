@@ -45,6 +45,9 @@ interface DataTableProps<T> {
 
   /** Mensaje de éxito personalizado al eliminar. Opcional. */
   onDeleteSuccessMessage?: (row: T) => string;
+
+      resourceParams?: (string | number)[]; // ej. [estudianteId] para rutas anidadas
+
 }
 
 export function DataTable<T extends { id: string | number }>({
@@ -58,6 +61,8 @@ export function DataTable<T extends { id: string | number }>({
   showView = false,
   getRowLabel,
   onDeleteSuccessMessage,
+    resourceParams = [],
+
 }: DataTableProps<T>) {
   const [internalSearch, setInternalSearch] = useState('');
 
@@ -84,6 +89,9 @@ export function DataTable<T extends { id: string | number }>({
     }
     return clean;
   };
+ const buildRoute = (routeName: string, row: T) => {
+    return route(routeName, [...resourceParams, row.id]);
+  };
 
   /**
    * Lógica de eliminación centralizada: confirmación vía Sonner +
@@ -94,7 +102,7 @@ export function DataTable<T extends { id: string | number }>({
     const label = getRowLabel(row);
 
     confirmDelete(label, () => {
-      router.delete(route(`${resource}.destroy`, row.id), {
+      router.delete(buildRoute(`${resource}.destroy`, row), {
         onSuccess: () =>
           toast.success(
             onDeleteSuccessMessage
@@ -117,7 +125,7 @@ export function DataTable<T extends { id: string | number }>({
         <div className="flex items-center justify-end gap-2">
           {showView && (
             <Link
-              href={route(`${resource}.show`, row.id)}
+               href={buildRoute(`${resource}.show`, row)}
               title="Ver"
               className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500 text-white hover:bg-sky-600 dark:bg-sky-600 dark:hover:bg-sky-500 transition-colors"
             >
@@ -125,7 +133,7 @@ export function DataTable<T extends { id: string | number }>({
             </Link>
           )}
           <Link
-            href={route(`${resource}.edit`, row.id)}
+            href={buildRoute(`${resource}.edit`, row)}
             title="Editar"
             className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500 text-white hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors"
           >

@@ -1,9 +1,18 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head } from '@inertiajs/react';
- import UpdatePasswordForm from './Partials/UpdatePasswordForm';
+import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm';
+import DeleteUserForm from './Partials/DeleteUserForm';
+import DriveSyncSection from './Partials/DriveSyncSection';
+import type { EstadoSincronizacion } from '@/types/DriveSync';
 
-export default function Edit({ mustVerifyEmail, status }) {
+interface EditProps {
+    mustVerifyEmail: boolean;
+    status?: string;
+    estadoDrive: EstadoSincronizacion;
+}
+
+export default function Edit({ mustVerifyEmail, status, estadoDrive }: EditProps) {
     return (
         <AuthenticatedLayout
             header={
@@ -24,11 +33,15 @@ export default function Edit({ mustVerifyEmail, status }) {
                         />
                     </div>
 
+                    <div className="bg-white dark:bg-gray-800 p-4 shadow sm:rounded-lg sm:p-8">
+                        <DriveSyncSection estadoDrive={estadoDrive} className="max-w-xl" />
+                    </div>
+
                     <div className="bg-white p-4 shadow sm:rounded-lg sm:p-8 dark:bg-gray-800">
                         <UpdatePasswordForm className="max-w-xl" />
                     </div>
 
-
+                    
                 </div>
             </div>
         </AuthenticatedLayout>

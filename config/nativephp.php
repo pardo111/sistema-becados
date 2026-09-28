@@ -1,19 +1,21 @@
 <?php
 
 return [
+    'app_name' => 'Becados',
+
     /**
      * The version of your app.
      * It is used to determine if the app needs to be updated.
      * Increment this value every time you release a new version of your app.
      */
     'version' => env('NATIVEPHP_APP_VERSION', '1.0.0'),
-
+    'icon' => resource_path('native/icon.png'),
     /**
      * The ID of your application. This should be a unique identifier
      * usually in the form of a reverse domain name.
      * For example: com.nativephp.app
      */
-    'app_id' => env('NATIVEPHP_APP_ID', 'com.nativephp.app'),
+    'app_id' => 'com.nativephp.app',
 
     /**
      * If your application allows deep linking, you can specify the scheme
@@ -29,7 +31,7 @@ return [
     /**
      * The author of your application.
      */
-    'author' => env('NATIVEPHP_APP_AUTHOR'),
+    'author' => 'Ricardo Pav',
 
     /**
      * The copyright notice for your application.
@@ -39,7 +41,7 @@ return [
     /**
      * The description of your application.
      */
-    'description' => env('NATIVEPHP_APP_DESCRIPTION', 'An awesome app built with NativePHP'),
+    'description' => 'Sistema de gestión de becados',
 
     /**
      * The Website of your application.

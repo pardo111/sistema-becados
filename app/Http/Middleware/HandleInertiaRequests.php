@@ -34,6 +34,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'isDesktop' => (bool) config('nativephp-internal.running'),
         ];
     }
 }

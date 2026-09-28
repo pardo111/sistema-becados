@@ -10,20 +10,14 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Services\GoogleDriveService;
 
 class ProfileController extends Controller
 {
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): Response
-    {
-        return Inertia::render('Profile/Edit', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
-            'status' => session('status'),
-        ]);
-    }
-
+ 
     /**
      * Update the user's profile information.
      */
@@ -59,5 +53,19 @@ class ProfileController extends Controller
         // $request->session()->regenerateToken();
 
         // return Redirect::to('/');
+    }
+
+
+    public function edit(Request $request, GoogleDriveService $drive): Response
+    {
+        $estado = $request->user()->googleToken
+            ? $drive->verificarEstadoSincronizacion($request->user())
+            : ['vinculado' => false, 'respaldo_existe' => false, 'al_dia' => false, 'ultima_sincronizacion' => null];
+
+        return Inertia::render('Profile/Edit', [
+            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'status' => session('status'),
+            'estadoDrive' => $estado,
+        ]);
     }
 }
